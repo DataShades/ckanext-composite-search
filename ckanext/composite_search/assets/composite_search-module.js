@@ -55,7 +55,16 @@ ckan.module("composite-search", function ($) {
             var data = [];
             for (var i = 0; i < longest; ++i) {
                 data.push(keys.reduce(function(record, key){
-                    record[key] = stacks[key][i] || '';
+                    var value = stacks[key][i] || '';
+                    if (key === 'junction') {
+                        var normalizedJunction = value.toLowerCase();
+                        if (normalizedJunction === 'and') {
+                            value = 'And';
+                        } else if (normalizedJunction === 'or') {
+                            value = 'Or';
+                        }
+                    }
+                    record[key] = value;
                     return record;
                 }, {}));
             }
